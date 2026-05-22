@@ -1,0 +1,12 @@
+playwright>=1.44.0
+pandas>=2.2.3
+numpy>=2.0.0
+aiofiles>=23.2.1
+fake-useragent>=1.5.1
+python-dotenv>=1.0.1
+loguru>=0.7.2
+tenacity>=8.3.0
+jsonlines>=4.0.0
+openpyxl>=3.1.2
+fastapi>=0.111.0
+uvicorn>=0.30.0
