@@ -17,7 +17,6 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Playwright](https://img.shields.io/badge/Playwright-Async-green)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-orange)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 </div>
 
