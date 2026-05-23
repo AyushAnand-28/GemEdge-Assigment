@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemEdge | Procurement Intelligence</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <span class="logo-text">GemEdge</span>
+                <div class="status-indicator">
+                    <span id="sys-status-dot" class="dot idle"></span>
+                    <span id="sys-status-text">System Idle</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="scraper-ctrl">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Scraper Pipeline
+                </a>
+                <a href="#" class="nav-item" data-target="data-view">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Extracted Data
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Data Source: <br><span class="highlight">bidplus.gem.gov.in</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <header class="section-header">
+                    <div>
+                        <h1>Intelligence Dashboard</h1>
+                        <p class="subtitle">Real-time procurement insights and anomalies</p>
+                    </div>
+                    <div class="header-actions">
+                        <span id="current-data-file" class="badge neutral">Loading...</span>
+                        <button id="btn-refresh-dash" class="btn btn-secondary">Refresh Data</button>
+                    </div>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Bids</h3>
+                        <div class="stat-value" id="stat-bids">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Vendor Rows</h3>
+                        <div class="stat-value" id="stat-rows">--</div>
+                    </div>
+                    <div class="stat-card alert">
+                        <h3>Anomalies Detected</h3>
+                        <div class="stat-value" id="stat-anomalies">--</div>
+                        <p class="stat-meta">Winner price > Lowest quote</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>>2 Participants</h3>
+                        <div class="stat-value" id="stat-multi">--%</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container glass-panel">
+                        <h3>Top Categories</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="chart-container glass-panel">
+                        <h3>Repeat Winners</h3>
+                        <canvas id="winnersChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scraper Control View -->
+            <section id="scraper-ctrl" class="view-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Pipeline Controls</h1>
+                        <p class="subtitle">Manage the async data collection engine</p>
+                    </div>
+                </header>
+
+                <div class="control-panel glass-panel">
+                    <div class="control-group">
+                        <div class="control-actions">
+                            <button id="btn-run-live" class="btn btn-primary">Run Live Scraper</button>
+                            <button id="btn-run-mock" class="btn btn-secondary">Generate Mock Data</button>
+                            <button id="btn-stop" class="btn btn-danger" disabled>Stop Execution</button>
+                        </div>
+                        <div class="options-group">
+                            <label class="toggle-control">
+                                <input type="checkbox" id="opt-headful">
+                                <span class="toggle-slider"></span>
+                                <span>Visible Browser</span>
+                            </label>
+                            <label class="toggle-control">
+                                <input type="checkbox" id="opt-clear">
+                                <span class="toggle-slider"></span>
+                                <span>Clear Checkpoint First</span>
+                            </label>
+                            <div class="input-control">
+                                <label for="inp-count">Bid Count</label>
+                                <input type="number" id="inp-count" value="30" min="1" max="100">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <span>Pipeline Logs</span>
+                            <button id="btn-clear-logs" class="btn btn-icon">Clear</button>
+                        </div>
+                        <div id="terminal-output" class="terminal-window">
+                            <!-- Logs will stream here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Table View -->
+            <section id="data-view" class="view-section">
+                <header class="section-header">
+                    <div>
+                        <h1>Extracted Dataset</h1>
+                        <p class="subtitle">Cleaned, normalised vendor-level data</p>
+                    </div>
+                </header>
+                
+                <div class="table-container glass-panel">
+                    <div class="table-wrapper">
+                        <table id="data-table">
+                            <thead>
+                                <tr id="table-headers">
+                                    <!-- Populated via JS -->
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
